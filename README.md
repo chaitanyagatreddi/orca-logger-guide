@@ -1,38 +1,46 @@
 # orca logger: setup guide
 
-orca logger is a small Chrome extension. It records the upvotes, subreddit joins and shares you do by hand on Reddit, and sends them to orca. It never clicks anything itself. Posts, comments and karma come into orca separately, so the extension isn't needed for those.
+orca logger is a small Chrome extension. It records the upvotes, subreddit joins and shares you do by hand on Reddit, and sends them to orca. It never clicks anything itself.
 
 Works in **Chrome** and **Brave**. Takes about 5 minutes.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  U[You on Reddit] -->|upvote, join, share| X[orca logger extension]
-  X -->|with orca key| O[orca]
-  R[Reddit public data] --> M[Monid]
-  M -->|Make sync or Fetch now| O
-  O --> DB[(orca database)]
-  DB --> V[Dashboard, report, CSV and Excel]
-```
+![How it works](images/how-it-works.svg)
 
 ## Setup at a glance
 
-```mermaid
-flowchart TD
-  A[1. Unzip orca-logger.zip] --> B[2. Open extensions page]
-  B --> C[3. Turn on Developer mode]
-  C --> D[4. Load unpacked: pick extension folder]
-  D --> E[5. Pin it, paste key, Save key]
-  E --> F[6. Sign in to the Reddit account]
-  F --> G[7. Upvote a post]
-  G --> H[Popup says saved, orca tile goes up]
-```
+![Setup steps](images/setup-steps.svg)
+
+## Getting your orca key
+
+The key lets the extension send your actions to orca. Everyone gets it from Chaitanya directly.
+
+1. Message Chaitanya with:
+   - the email you'll sign in to orca with
+   - the Reddit username(s) you'll be working on
+2. Chaitanya adds your email to orca and adds those Reddit accounts.
+3. He sends you the key privately. Keep it to yourself: don't post it in a shared channel or put it in a doc.
+
+If the key ever leaks, tell Chaitanya. He'll change it and send everyone the new one.
+
+### For Chaitanya and Manvi: copying the key in Terminal
+
+The key lives in the secrets file on the Mac where orca is set up, never in this repo. To copy it without showing it on screen:
+
+1. Open **Terminal** (press Cmd + Space, type `Terminal`, press Enter).
+2. Paste this and press Enter:
+
+   ```bash
+   source ~/.claude/secrets.zsh && printf %s "$WARMX_EXTENSION_KEY" | pbcopy && echo copied
+   ```
+
+3. When it says `copied`, the key is on your clipboard. Paste it into the extension popup (Cmd + V), or into a private message to the person you're setting up.
 
 ## Before you start
 
 - The file `orca-logger.zip` (Chaitanya sends it).
-- The orca key (Chaitanya sends it privately). Never paste it in a shared channel.
+- Your orca key (see "Getting your orca key" above).
 - The Reddit account you'll work on must already be added in orca. Anything else is ignored.
 
 ## 1. Unzip the file

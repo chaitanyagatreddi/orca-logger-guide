@@ -1,5 +1,3 @@
-Screenshots to add (PNG, names must match):
-
 01-unzipped-folder.png   Finder showing the extension folder after unzipping
 02-extensions-page.png   chrome://extensions page
 03-developer-mode.png    Developer mode switch turned on
