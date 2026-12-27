@@ -4,6 +4,31 @@ orca logger is a small Chrome extension. It records the upvotes, subreddit joins
 
 Works in **Chrome** and **Brave**. Takes about 5 minutes.
 
+## How it works
+
+```mermaid
+flowchart LR
+  U[You on Reddit] -->|upvote, join, share| X[orca logger extension]
+  X -->|with orca key| O[orca]
+  R[Reddit public data] --> M[Monid]
+  M -->|Make sync or Fetch now| O
+  O --> DB[(orca database)]
+  DB --> V[Dashboard, report, CSV and Excel]
+```
+
+## Setup at a glance
+
+```mermaid
+flowchart TD
+  A[1. Unzip orca-logger.zip] --> B[2. Open extensions page]
+  B --> C[3. Turn on Developer mode]
+  C --> D[4. Load unpacked: pick extension folder]
+  D --> E[5. Pin it, paste key, Save key]
+  E --> F[6. Sign in to the Reddit account]
+  F --> G[7. Upvote a post]
+  G --> H[Popup says saved, orca tile goes up]
+```
+
 ## Before you start
 
 - The file `orca-logger.zip` (Chaitanya sends it).
